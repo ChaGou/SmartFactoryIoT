@@ -1,0 +1,89 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{418B2E81-DE62-4FF3-AECD-04B5218915CA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Furion.Extras.SmartFactoryIoT", "Test\Furion.Extras.SmartFactoryIoT\Furion.Extras.SmartFactoryIoT.csproj", "{877B9B74-2AF2-415B-A713-C9FCE5E354F1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{8D525954-913F-4F32-804F-8563703D1D2D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFactoryIoT.Core", "Core\SmartFactoryIoT.Core\SmartFactoryIoT.Core.csproj", "{A528C656-2E4F-49B0-ACC4-D6B875C0B8CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFactoryIoT.EntityFramework.Core", "Core\SmartFactoryIoT.EntityFramework.Core\SmartFactoryIoT.EntityFramework.Core.csproj", "{B4B508E8-F80D-43F6-AEB1-73A504833B07}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFactoryIoT.Database.Migrations", "Core\SmartFactoryIoT.Database.Migrations\SmartFactoryIoT.Database.Migrations.csproj", "{368FEEE1-6A3C-4904-8962-02F3E33F662D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Business", "Business", "{A7915053-E4DB-4988-9E76-0A51827A80B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFactoryIoT.Application", "Business\SmartFactoryIoT.Application\SmartFactoryIoT.Application.csproj", "{20087450-A4EB-44EA-B91B-A606A56F0E92}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFactoryIoT.Web.Core", "Core\SmartFactoryIoT.Web.Core\SmartFactoryIoT.Web.Core.csproj", "{6977252E-70D8-4275-B825-A57C46268403}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Entries", "Entries", "{F49B8FCC-0037-42F6-86B6-D5CA203843EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFactoryIoT.Web.Entry", "Entries\SmartFactoryIoT.Web.Entry\SmartFactoryIoT.Web.Entry.csproj", "{70D03C68-CDCD-4032-BE2A-BF4A4593D507}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFactoryIoT.Job.Entry", "Entries\SmartFactoryIoT.Job.Entry\SmartFactoryIoT.Job.Entry.csproj", "{98D6ECC0-154A-4821-89BF-3ED04F21EC72}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFactoryIoT.Web.Test", "Test\SmartFactoryIoT.Web.Test\SmartFactoryIoT.Web.Test.csproj", "{511EA856-2025-48FC-8BD7-01E2F55752A8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{877B9B74-2AF2-415B-A713-C9FCE5E354F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{877B9B74-2AF2-415B-A713-C9FCE5E354F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{877B9B74-2AF2-415B-A713-C9FCE5E354F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{877B9B74-2AF2-415B-A713-C9FCE5E354F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A528C656-2E4F-49B0-ACC4-D6B875C0B8CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A528C656-2E4F-49B0-ACC4-D6B875C0B8CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A528C656-2E4F-49B0-ACC4-D6B875C0B8CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A528C656-2E4F-49B0-ACC4-D6B875C0B8CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B4B508E8-F80D-43F6-AEB1-73A504833B07}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B4B508E8-F80D-43F6-AEB1-73A504833B07}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B4B508E8-F80D-43F6-AEB1-73A504833B07}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B4B508E8-F80D-43F6-AEB1-73A504833B07}.Release|Any CPU.Build.0 = Release|Any CPU
+		{368FEEE1-6A3C-4904-8962-02F3E33F662D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{368FEEE1-6A3C-4904-8962-02F3E33F662D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{368FEEE1-6A3C-4904-8962-02F3E33F662D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{368FEEE1-6A3C-4904-8962-02F3E33F662D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20087450-A4EB-44EA-B91B-A606A56F0E92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20087450-A4EB-44EA-B91B-A606A56F0E92}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20087450-A4EB-44EA-B91B-A606A56F0E92}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20087450-A4EB-44EA-B91B-A606A56F0E92}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6977252E-70D8-4275-B825-A57C46268403}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6977252E-70D8-4275-B825-A57C46268403}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6977252E-70D8-4275-B825-A57C46268403}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6977252E-70D8-4275-B825-A57C46268403}.Release|Any CPU.Build.0 = Release|Any CPU
+		{70D03C68-CDCD-4032-BE2A-BF4A4593D507}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{70D03C68-CDCD-4032-BE2A-BF4A4593D507}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{70D03C68-CDCD-4032-BE2A-BF4A4593D507}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{70D03C68-CDCD-4032-BE2A-BF4A4593D507}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98D6ECC0-154A-4821-89BF-3ED04F21EC72}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98D6ECC0-154A-4821-89BF-3ED04F21EC72}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98D6ECC0-154A-4821-89BF-3ED04F21EC72}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98D6ECC0-154A-4821-89BF-3ED04F21EC72}.Release|Any CPU.Build.0 = Release|Any CPU
+		{511EA856-2025-48FC-8BD7-01E2F55752A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{511EA856-2025-48FC-8BD7-01E2F55752A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{511EA856-2025-48FC-8BD7-01E2F55752A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{511EA856-2025-48FC-8BD7-01E2F55752A8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{877B9B74-2AF2-415B-A713-C9FCE5E354F1} = {418B2E81-DE62-4FF3-AECD-04B5218915CA}
+		{A528C656-2E4F-49B0-ACC4-D6B875C0B8CC} = {8D525954-913F-4F32-804F-8563703D1D2D}
+		{B4B508E8-F80D-43F6-AEB1-73A504833B07} = {8D525954-913F-4F32-804F-8563703D1D2D}
+		{368FEEE1-6A3C-4904-8962-02F3E33F662D} = {8D525954-913F-4F32-804F-8563703D1D2D}
+		{20087450-A4EB-44EA-B91B-A606A56F0E92} = {A7915053-E4DB-4988-9E76-0A51827A80B2}
+		{6977252E-70D8-4275-B825-A57C46268403} = {8D525954-913F-4F32-804F-8563703D1D2D}
+		{70D03C68-CDCD-4032-BE2A-BF4A4593D507} = {F49B8FCC-0037-42F6-86B6-D5CA203843EB}
+		{98D6ECC0-154A-4821-89BF-3ED04F21EC72} = {F49B8FCC-0037-42F6-86B6-D5CA203843EB}
+		{511EA856-2025-48FC-8BD7-01E2F55752A8} = {418B2E81-DE62-4FF3-AECD-04B5218915CA}
+	EndGlobalSection
+EndGlobal

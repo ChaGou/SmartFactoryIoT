@@ -1,0 +1,20 @@
+// 全局 using（本解决方案 ImplicitUsings 关闭，统一在此声明常用命名空间）
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using System.Threading.Tasks;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.EntityFrameworkCore;
+global using Furion;
+global using Furion.DynamicApiController;
+global using Furion.DependencyInjection;
+global using Furion.FriendlyException;
+global using Mapster;
+global using Furion.Extras.SmartFactoryIoT;
+global using SmartFactoryIoT.Core;
+global using SmartFactoryIoT.Core.Enums;
+global using SmartFactoryIoT.Core.ErrorCodes;
+global using SmartFactoryIoT.Core.Entity.BaseData;
+global using SmartFactoryIoT.Core.Entity.Device;
+global using SmartFactoryIoT.Core.Entity.Business;
+global using SmartFactoryIoT.Core.Entity.Log;

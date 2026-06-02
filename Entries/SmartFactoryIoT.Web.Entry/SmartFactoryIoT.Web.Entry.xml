@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SmartFactoryIoT.Web.Entry</name>
+    </assembly>
+    <members>
+        <member name="T:SmartFactoryIoT.Web.Entry.Program">
+            <summary>
+            Web 主程序入口（参考旧项目 AutoDelivery.Web.Entry/Program.cs）
+            </summary>
+        </member>
+    </members>
+</doc>

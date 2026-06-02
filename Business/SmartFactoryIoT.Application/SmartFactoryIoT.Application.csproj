@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SmartFactoryIoT.Application</RootNamespace>
+    <AssemblyName>SmartFactoryIoT.Application</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Furion" Version="$(FurionVersion)" />
+    <PackageReference Include="Furion.Extras.Authentication.JwtBearer" Version="$(FurionVersion)" />
+    <PackageReference Include="Mapster" Version="$(MapsterVersion)" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="$(EFCoreVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\SmartFactoryIoT.EntityFramework.Core\SmartFactoryIoT.EntityFramework.Core.csproj" />
+  </ItemGroup>
+
+</Project>

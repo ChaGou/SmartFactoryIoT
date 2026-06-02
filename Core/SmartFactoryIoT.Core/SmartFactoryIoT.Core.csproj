@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SmartFactoryIoT.Core</RootNamespace>
+    <AssemblyName>SmartFactoryIoT.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Furion" Version="$(FurionVersion)" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="$(EFCoreVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Test\Furion.Extras.SmartFactoryIoT\Furion.Extras.SmartFactoryIoT.csproj" />
+  </ItemGroup>
+
+</Project>

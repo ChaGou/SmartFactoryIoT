@@ -1,0 +1,20 @@
+# 编译产物 / 依赖
+[Bb]in/
+[Oo]bj/
+*.user
+.vs/
+
+# 前端
+web/node_modules/
+web/dist/
+web/.vite/
+
+# 日志
+logs/
+**/logs/
+
+# 本地配置（按需保留）
+appsettings.*.local.json
+
+# 原始需求文档（含公司内网信息，不纳入公开仓库）
+ref.md

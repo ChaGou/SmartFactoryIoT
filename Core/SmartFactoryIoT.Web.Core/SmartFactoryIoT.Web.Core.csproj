@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>SmartFactoryIoT.Web.Core</RootNamespace>
+    <AssemblyName>SmartFactoryIoT.Web.Core</AssemblyName>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Furion" Version="$(FurionVersion)" />
+    <PackageReference Include="Furion.Extras.Authentication.JwtBearer" Version="$(FurionVersion)" />
+    <PackageReference Include="Serilog.AspNetCore" Version="$(SerilogAspNetCoreVersion)" />
+    <PackageReference Include="CSRedisCore" Version="$(CSRedisCoreVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Business\SmartFactoryIoT.Application\SmartFactoryIoT.Application.csproj" />
+    <ProjectReference Include="..\SmartFactoryIoT.Database.Migrations\SmartFactoryIoT.Database.Migrations.csproj" />
+  </ItemGroup>
+
+</Project>

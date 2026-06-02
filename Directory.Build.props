@@ -1,0 +1,28 @@
+<Project>
+
+  <!-- 全局统一版本与编译设置（参考旧项目 AutoDelivery 的 Directory.Build.props 风格） -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591;CS8632</NoWarn>
+    <Authors>SmartFactoryIoT Team</Authors>
+    <Product>智能产仓物联系统</Product>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <!-- 统一第三方包版本，避免各工程版本漂移 -->
+  <PropertyGroup>
+    <FurionVersion>4.9.7.36</FurionVersion>
+    <EFCoreVersion>8.0.11</EFCoreVersion>
+    <NpgsqlEFVersion>8.0.10</NpgsqlEFVersion>
+    <SerilogAspNetCoreVersion>8.0.1</SerilogAspNetCoreVersion>
+    <MapsterVersion>7.4.0</MapsterVersion>
+    <CSRedisCoreVersion>3.8.803</CSRedisCoreVersion>
+    <YitterIdGeneratorVersion>1.0.14</YitterIdGeneratorVersion>
+    <NewtonsoftJsonVersion>13.0.3</NewtonsoftJsonVersion>
+  </PropertyGroup>
+
+</Project>

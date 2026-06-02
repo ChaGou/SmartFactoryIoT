@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>SmartFactoryIoT.Job.Entry</RootNamespace>
+    <AssemblyName>SmartFactoryIoT.Job.Entry</AssemblyName>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Furion" Version="$(FurionVersion)" />
+    <PackageReference Include="Serilog.AspNetCore" Version="$(SerilogAspNetCoreVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 仅依赖业务与数据层，避免引入 Web.Core 的 WebStartup（进程隔离，防止端口冲突） -->
+    <ProjectReference Include="..\..\Business\SmartFactoryIoT.Application\SmartFactoryIoT.Application.csproj" />
+  </ItemGroup>
+
+</Project>

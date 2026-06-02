@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>SmartFactoryIoT.Web.Entry</RootNamespace>
+    <AssemblyName>SmartFactoryIoT.Web.Entry</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DocumentationFile>SmartFactoryIoT.Web.Entry.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\SmartFactoryIoT.Web.Core\SmartFactoryIoT.Web.Core.csproj" />
+  </ItemGroup>
+
+</Project>
