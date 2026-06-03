@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.AspNetCore.Authorization;
 using SmartFactoryIoT.Application.Service.Device;
 
@@ -20,15 +21,6 @@ namespace SmartFactoryIoT.Application.Service.External
         public int Rssi { get; set; }
         public PostingTypeEnum PostingType { get; set; }
         public DateTime? SensingTime { get; set; }
-    }
-
-    /// <summary>设备状态更新入参</summary>
-    public class DeviceStatusInput
-    {
-        public DeviceTypeEnum DeviceType { get; set; }
-        public string DeviceCode { get; set; }
-        public string MacAddress { get; set; }
-        public DeviceStatusEnum Status { get; set; }
     }
 
     /// <summary>RFID 申请结果</summary>
@@ -64,15 +56,21 @@ namespace SmartFactoryIoT.Application.Service.External
         private readonly IMSRepository _msRepository;
         private readonly RFIDApplyService _rfidApplyService;
         private readonly IMesRemoteService _mesRemoteService;
+        private readonly IEventPublisher _eventPublisher;
+        private readonly ILogger<RFIDApiService> _log;
 
         public RFIDApiService(
             IMSRepository msRepository,
             RFIDApplyService rfidApplyService,
-            IMesRemoteService mesRemoteService)
+            IMesRemoteService mesRemoteService,
+            IEventPublisher eventPublisher,
+            ILogger<RFIDApiService> log)
         {
             _msRepository = msRepository;
             _rfidApplyService = rfidApplyService;
             _mesRemoteService = mesRemoteService;
+            _eventPublisher = eventPublisher;
+            _log = log;
         }
 
         /// <summary>读卡器上报：写入上报数据 + 感应日志</summary>
@@ -111,38 +109,194 @@ namespace SmartFactoryIoT.Application.Service.External
             await _msRepository.Master<LogRFIDSensorEntity>().InsertAsync(log);
         }
 
-        /// <summary>设备状态更新（读卡器 / 自动终端 上下线、故障）</summary>
-        [HttpPost("deviceStatus")]
-        public async Task UpdateDeviceStatus(DeviceStatusInput input)
+        /// <summary>
+        /// 更新设备信息（读卡器 / 三色灯 / 引导灯 / 电视 上下线）。
+        /// 离线→记录状态日志并异步发送故障通知；恢复在线→异步发送恢复通知。
+        /// 对齐旧 AutoDelivery 的 UpdateDeviceInfo。
+        /// </summary>
+        [HttpPost("updateDeviceInfo")]
+        public async Task UpdateDeviceInfo(List<DeviceInfoDto> requestBody)
         {
-            if (input.DeviceType == DeviceTypeEnum.Terminal)
+            if (requestBody == null || !requestBody.Any())
             {
-                var terminal = await _msRepository.Master<BdTerminalEntity>()
-                    .FirstOrDefaultAsync(c => c.DeviceCode == input.DeviceCode || c.MacAddress == input.MacAddress);
-                if (terminal == null) throw Oops.Oh(TerminalErrorCodes.ZDZD1000);
-                terminal.Status = input.Status;
-                await _msRepository.Master<BdTerminalEntity>().UpdateAsync(terminal);
-            }
-            else
-            {
-                var sensor = await _msRepository.Master<BdSensorEntity>()
-                    .FirstOrDefaultAsync(c => c.DeviceCode == input.DeviceCode || c.MacAddress == input.MacAddress);
-                if (sensor == null) throw Oops.Oh(SensorErrorCodes.DKQ1000);
-                sensor.Status = input.Status;
-                await _msRepository.Master<BdSensorEntity>().UpdateAsync(sensor);
+                _log.LogWarning($"{nameof(UpdateDeviceInfo)} 请求参数为空");
+                return;
             }
 
-            // 故障状态时记录设备异常日志
-            if (input.Status == DeviceStatusEnum.Fault)
+            var offlineDeviceLogEntities = new List<LogDeviceStatusEntity>(); // 离线设备
+            var recoveryDeviceNoticeDtos = new List<NoticeDeviceRecoryDto>();  // 恢复在线设备
+            var now = DateTime.Now;
+
+            var grouped = requestBody.GroupBy(d => d.Type).ToDictionary(d => d.Key, d => d.ToList());
+            foreach (var item in grouped)
             {
-                await _msRepository.Master<LogDeviceExceptionEntity>().InsertAsync(new LogDeviceExceptionEntity
+                var macAddrs = item.Value.Select(c => c.Mac).ToList();
+                switch (item.Key)
                 {
-                    AlarmNo = await GenerateAlarmNoAsync(DateTime.Now),
-                    DeviceType = input.DeviceType,
-                    MacAddress = input.MacAddress,
-                    FaultState = CommonProcessStateEnum.Unprocessed,
-                    FaultTime = DateTime.Now,
-                });
+                    case DeviceTypeEnum.CardReader:
+                        var cardReaders = await (from cardReader in _msRepository.Master<BdSensorEntity>()
+                                                     .Where(c => macAddrs.Contains(c.Mac))
+                                                 join plantTmp in _msRepository.Master<BdPlantEntity>().AsQueryable()
+                                                     on cardReader.PlantCode equals plantTmp.PlantCode into plantLeft
+                                                 from plant in plantLeft.DefaultIfEmpty()
+                                                 join doorwayTmp in _msRepository.Master<BdDoorWayEntity>().AsQueryable()
+                                                     on new { cardReader.PlantCode, cardReader.DoorWayCode }
+                                                     equals new { doorwayTmp.PlantCode, doorwayTmp.DoorWayCode } into doorwayLeft
+                                                 from doorway in doorwayLeft.DefaultIfEmpty()
+                                                 select new { cardReader, doorway }).ToListAsync();
+
+                        cardReaders.ForEach(c =>
+                        {
+                            var device = item.Value.FirstOrDefault(d => d.Mac == c.cardReader.Mac);
+                            if (device == null) return;
+                            if (device.IP == c.cardReader.IP && device.Status == c.cardReader.Status) return;
+
+                            if (c.cardReader.Status == DeviceStatusEnum.Online && device.Status == DeviceStatusEnum.Offline)
+                            {
+                                offlineDeviceLogEntities.Add(new LogDeviceStatusEntity
+                                {
+                                    DeviceId = c.cardReader.Id,
+                                    Type = DeviceTypeEnum.CardReader,
+                                    DeviceCode = c.cardReader.SensorCode,
+                                    DeviceName = c.cardReader.SensorName,
+                                    BaseCode = c.cardReader.BaseCode,
+                                    PlantCode = c.cardReader.PlantCode,
+                                    AssetNumber = c.cardReader.AssetNumber,
+                                    AlarmNumber = 0, // 此处暂不生成故障编号，待事件处理
+                                    DoorWayCode = c.doorway != null ? c.doorway.DoorWayCode : null,
+                                    DoorWayName = c.doorway != null ? c.doorway.DoorWayName : null,
+                                    FactoryCode = null,
+                                    Status = DeviceStatusEnum.Offline,
+                                    ProcessState = CommonProcessStateEnum.UnProcess,
+                                    Mac = c.cardReader.Mac,
+                                    IP = c.cardReader.IP,
+                                    StartTime = now,
+                                    Description = DeviceStatusEnum.Offline.GetDescription(),
+                                });
+                            }
+                            else if (c.cardReader.Status == DeviceStatusEnum.Offline && device.Status == DeviceStatusEnum.Online)
+                            {
+                                recoveryDeviceNoticeDtos.Add(new NoticeDeviceRecoryDto { Mac = device.Mac, Type = device.Type });
+                            }
+
+                            c.cardReader.IP = device.IP;
+                            c.cardReader.Status = device.Status;
+                        });
+                        break;
+
+                    case DeviceTypeEnum.TriColorLight:
+                        var triColorLights = await _msRepository.Master<TriColorLightEntity>()
+                            .Where(c => macAddrs.Contains(c.MacAddress) && !c.IsDeleted)
+                            .ToListAsync();
+
+                        triColorLights.ForEach(c =>
+                        {
+                            var device = item.Value.FirstOrDefault(d => d.Mac == c.MacAddress);
+                            if (device == null) return;
+
+                            var newStatus = device.Status == DeviceStatusEnum.Online
+                                ? TriColorLightOnlineStatusEnum.Online
+                                : TriColorLightOnlineStatusEnum.Offline;
+                            if (device.IP == c.DeviceIp && newStatus == c.DeviceStatus) return;
+
+                            if (c.DeviceStatus == TriColorLightOnlineStatusEnum.Online
+                                && newStatus == TriColorLightOnlineStatusEnum.Offline)
+                            {
+                                offlineDeviceLogEntities.Add(new LogDeviceStatusEntity
+                                {
+                                    DeviceId = c.Id,
+                                    Type = DeviceTypeEnum.TriColorLight,
+                                    DeviceCode = c.DeviceCode,
+                                    DeviceName = c.DeviceCode,
+                                    PlantCode = c.WorkshopName,
+                                    AlarmNumber = 0,
+                                    Status = DeviceStatusEnum.Offline,
+                                    ProcessState = CommonProcessStateEnum.UnProcess,
+                                    Mac = c.MacAddress,
+                                    IP = c.DeviceIp,
+                                    StartTime = now,
+                                    Description = DeviceStatusEnum.Offline.GetDescription(),
+                                });
+                            }
+                            else if (c.DeviceStatus == TriColorLightOnlineStatusEnum.Offline
+                                && newStatus == TriColorLightOnlineStatusEnum.Online)
+                            {
+                                recoveryDeviceNoticeDtos.Add(new NoticeDeviceRecoryDto { Mac = device.Mac, Type = device.Type });
+                            }
+
+                            c.DeviceIp = device.IP;
+                            c.DeviceStatus = newStatus;
+                        });
+                        break;
+
+                    case DeviceTypeEnum.GuidingLight:
+                    case DeviceTypeEnum.TV:
+                        var typeKey = item.Key;
+                        var devices = await (from gl in _msRepository.Master<BdDeviceEntity>()
+                                                 .Where(c => c.Type == typeKey && macAddrs.Contains(c.Mac))
+                                             join factoryTmp in _msRepository.Master<BdFactoryEntity>().AsQueryable()
+                                                 on gl.FactoryCode equals factoryTmp.FactoryCode into factoryLeft
+                                             from factory in factoryLeft.DefaultIfEmpty()
+                                             select new { gl, factory }).ToListAsync();
+
+                        devices.ForEach(c =>
+                        {
+                            var device = item.Value.FirstOrDefault(d => d.Mac == c.gl.Mac);
+                            if (device == null) return;
+                            if (device.IP == c.gl.IP && device.Status == c.gl.Status) return;
+
+                            if (c.gl.Status == DeviceStatusEnum.Online && device.Status == DeviceStatusEnum.Offline)
+                            {
+                                offlineDeviceLogEntities.Add(new LogDeviceStatusEntity
+                                {
+                                    DeviceId = c.gl.Id,
+                                    Type = typeKey,
+                                    DeviceCode = c.gl.DeviceCode,
+                                    DeviceName = c.gl.DeviceName,
+                                    BaseCode = c.gl.BaseCode,
+                                    PlantCode = c.gl.PlantCode,
+                                    DoorWayCode = c.gl.DoorWayCode,
+                                    AssetNumber = c.gl.AssetNumber,
+                                    AlarmNumber = 0,
+                                    FactoryCode = c.factory != null ? c.factory.FactoryCode : c.gl.FactoryCode,
+                                    Status = DeviceStatusEnum.Offline,
+                                    ProcessState = CommonProcessStateEnum.UnProcess,
+                                    Mac = c.gl.Mac,
+                                    IP = c.gl.IP,
+                                    StartTime = now,
+                                    Description = DeviceStatusEnum.Offline.GetDescription(),
+                                });
+                            }
+                            else if (c.gl.Status == DeviceStatusEnum.Offline && device.Status == DeviceStatusEnum.Online)
+                            {
+                                recoveryDeviceNoticeDtos.Add(new NoticeDeviceRecoryDto { Mac = device.Mac, Type = device.Type });
+                            }
+
+                            c.gl.IP = device.IP;
+                            c.gl.Status = device.Status;
+                        });
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+
+            // 统一保存主库上下文中跟踪到的设备 IP/状态变更
+            await _msRepository.Master<BdSensorEntity>().SaveNowAsync();
+
+            // 离线设备：异步落库状态日志 + 故障通知
+            if (offlineDeviceLogEntities.Any())
+            {
+                await _eventPublisher.PublishDelayAsync(
+                    new ChannelEventSource(nameof(EventBusBusinessType.DeviceFaultMail), offlineDeviceLogEntities), 500);
+            }
+
+            // 恢复在线设备：异步恢复通知
+            if (recoveryDeviceNoticeDtos.Any())
+            {
+                await _eventPublisher.PublishDelayAsync(
+                    new ChannelEventSource(nameof(EventBusBusinessType.DeviceFaultRecovery), recoveryDeviceNoticeDtos), 500);
             }
         }
 
@@ -177,17 +331,6 @@ namespace SmartFactoryIoT.Application.Service.External
                 ReportTime = input.ReportTime ?? DateTime.Now,
                 MaterialBoxLabel = boxLabel,
             });
-        }
-
-        /// <summary>生成告警编号：yyyyMMdd + 4 位当日流水</summary>
-        private async Task<string> GenerateAlarmNoAsync(DateTime time)
-        {
-            var datePart = time.ToString("yyyyMMdd");
-            var dayStart = time.Date;
-            var dayEnd = dayStart.AddDays(1);
-            var count = await _msRepository.Slave<LogDeviceExceptionEntity>()
-                .CountAsync(c => c.FaultTime >= dayStart && c.FaultTime < dayEnd);
-            return $"{datePart}{(count + 1):D4}";
         }
     }
 }

@@ -106,18 +106,19 @@ CREATE TABLE IF NOT EXISTS ad_bd_user (
     is_deleted          boolean      NOT NULL DEFAULT false
 );
 
--- 6. 读卡器
+-- 6. 读卡器（对齐旧 AutoDelivery 模型）
 CREATE TABLE IF NOT EXISTS ad_bd_sensor (
     id                  bigint PRIMARY KEY,
-    device_code         varchar(50),
-    mac_address         varchar(50),
-    device_ip           varchar(50),
+    sensor_code         varchar(50),
+    sensor_name         varchar(100),
+    mac                 varchar(50),
+    ip                  varchar(50),
+    base_code           varchar(30),
+    plant_code          varchar(30),
+    door_way_code       varchar(30),
+    asset_number        varchar(50),
     status              integer      NOT NULL DEFAULT 0,
     is_enable           boolean      NOT NULL DEFAULT true,
-    plant_code          varchar(30),
-    door_way_name       varchar(100),
-    floor               varchar(30),
-    factory_code        varchar(30),
     created_time        timestamp,
     updated_time        timestamp,
     created_user_id     bigint,
@@ -264,6 +265,104 @@ CREATE TABLE IF NOT EXISTS ad_log_device_exception (
     fault_time          timestamp,
     recovery_time       timestamp,
     fault_duration      bigint,
+    created_time        timestamp,
+    updated_time        timestamp,
+    created_user_id     bigint,
+    created_user_name   varchar(20),
+    updated_user_id     bigint,
+    updated_user_name   varchar(20),
+    is_deleted          boolean      NOT NULL DEFAULT false
+);
+
+-- 14. 通用设备（三色灯/电视/引导灯）
+CREATE TABLE IF NOT EXISTS ad_bd_device (
+    id                  bigint PRIMARY KEY,
+    device_code         varchar(50),
+    device_name         varchar(100),
+    mac                 varchar(50),
+    ip                  varchar(50),
+    type                integer      NOT NULL DEFAULT 1,
+    base_code           varchar(30),
+    factory_code        varchar(30),
+    plant_code          varchar(30),
+    door_way_code       varchar(30),
+    asset_number        varchar(50),
+    status              integer      NOT NULL DEFAULT 0,
+    is_enable           boolean      NOT NULL DEFAULT true,
+    created_time        timestamp,
+    updated_time        timestamp,
+    created_user_id     bigint,
+    created_user_name   varchar(20),
+    updated_user_id     bigint,
+    updated_user_name   varchar(20),
+    is_deleted          boolean      NOT NULL DEFAULT false
+);
+
+-- 15. 三色灯（独立上下线状态）
+CREATE TABLE IF NOT EXISTS ad_bd_tricolor_light (
+    id                  bigint PRIMARY KEY,
+    device_code         varchar(50),
+    mac_address         varchar(50),
+    device_ip           varchar(50),
+    device_status       integer      NOT NULL DEFAULT 0,
+    workshop_name       varchar(100),
+    created_time        timestamp,
+    updated_time        timestamp,
+    created_user_id     bigint,
+    created_user_name   varchar(20),
+    updated_user_id     bigint,
+    updated_user_name   varchar(20),
+    is_deleted          boolean      NOT NULL DEFAULT false
+);
+
+-- 16. 消息通知-设备映射
+CREATE TABLE IF NOT EXISTS ad_bd_message_notice_device (
+    id                  bigint PRIMARY KEY,
+    device_id           bigint       NOT NULL DEFAULT 0,
+    device_type         integer      NOT NULL DEFAULT 1,
+    created_time        timestamp,
+    updated_time        timestamp,
+    created_user_id     bigint,
+    created_user_name   varchar(20),
+    updated_user_id     bigint,
+    updated_user_name   varchar(20),
+    is_deleted          boolean      NOT NULL DEFAULT false
+);
+
+-- 17. 消息通知人
+CREATE TABLE IF NOT EXISTS ad_bd_message_notice (
+    id                          bigint PRIMARY KEY,
+    message_notice_device_id    bigint       NOT NULL DEFAULT 0,
+    account                     varchar(50),
+    created_time                timestamp,
+    updated_time                timestamp,
+    created_user_id             bigint,
+    created_user_name           varchar(20),
+    updated_user_id             bigint,
+    updated_user_name           varchar(20),
+    is_deleted                  boolean      NOT NULL DEFAULT false
+);
+
+-- 18. 设备上下线状态日志
+CREATE TABLE IF NOT EXISTS ad_log_device_status (
+    id                  bigint PRIMARY KEY,
+    device_id           bigint       NOT NULL DEFAULT 0,
+    type                integer      NOT NULL DEFAULT 1,
+    device_code         varchar(50),
+    base_code           varchar(30),
+    plant_code          varchar(30),
+    asset_number        varchar(50),
+    alarm_number        bigint       NOT NULL DEFAULT 0,
+    device_name         varchar(100),
+    door_way_code       varchar(30),
+    door_way_name       varchar(100),
+    factory_code        varchar(30),
+    status              integer      NOT NULL DEFAULT 0,
+    process_state       integer      NOT NULL DEFAULT 0,
+    mac                 varchar(50),
+    ip                  varchar(50),
+    start_time          timestamp,
+    description         varchar(500),
     created_time        timestamp,
     updated_time        timestamp,
     created_user_id     bigint,

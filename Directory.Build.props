@@ -13,16 +13,20 @@
     <Version>1.0.0</Version>
   </PropertyGroup>
 
-  <!-- 统一第三方包版本，避免各工程版本漂移 -->
+  <!-- 统一第三方包版本，避免各工程版本漂移。
+       版本严格对齐 补充.txt（内网 AutoDelivery 可用版本），勿擅自升级。 -->
   <PropertyGroup>
-    <FurionVersion>4.9.7.36</FurionVersion>
-    <EFCoreVersion>8.0.11</EFCoreVersion>
-    <NpgsqlEFVersion>8.0.10</NpgsqlEFVersion>
-    <SerilogAspNetCoreVersion>8.0.1</SerilogAspNetCoreVersion>
-    <MapsterVersion>7.4.0</MapsterVersion>
-    <CSRedisCoreVersion>3.8.803</CSRedisCoreVersion>
-    <YitterIdGeneratorVersion>1.0.14</YitterIdGeneratorVersion>
-    <NewtonsoftJsonVersion>13.0.3</NewtonsoftJsonVersion>
+    <!-- Furion 全家桶（含 Furion.Extras.* 系列）统一 4.8.8.18 -->
+    <FurionVersion>4.8.8.18</FurionVersion>
+    <!-- EF Core：base/Design/Tools 同版 8.0.7，与 Relational 8.0.7 对齐 -->
+    <EFCoreVersion>8.0.7</EFCoreVersion>
+    <EFRelationalVersion>8.0.7</EFRelationalVersion>
+    <NpgsqlEFVersion>8.0.4</NpgsqlEFVersion>
+    <YitterIdGeneratorVersion>1.0.12</YitterIdGeneratorVersion>
+    <!-- 缓存改用 StackExchangeRedis（CSRedisCore 不在内网清单内） -->
+    <StackExchangeRedisVersion>6.0.5</StackExchangeRedisVersion>
+    <!-- Serilog 表达式过滤（appsettings ByIncludingOnly expression 需要） -->
+    <SerilogExpressionsVersion>5.1.0-dev-00186</SerilogExpressionsVersion>
   </PropertyGroup>
 
 </Project>

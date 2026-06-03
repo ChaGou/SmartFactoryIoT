@@ -145,6 +145,10 @@ namespace SmartFactoryIoT.Core.ErrorCodes
         /// <summary>MAC地址已存在</summary>
         [ErrorCodeItemMetadata("MAC地址【{0}】已存在")]
         SB1002,
+
+        /// <summary>设备名称已存在</summary>
+        [ErrorCodeItemMetadata("设备名称【{0}】已存在")]
+        SB1003,
     }
 
     /// <summary>

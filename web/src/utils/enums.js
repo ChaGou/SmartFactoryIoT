@@ -8,8 +8,11 @@ export const deviceStatusOptions = [
 
 export const deviceTypeOptions = [
   { value: 1, label: '读卡器' },
-  { value: 2, label: '自动终端' },
-  { value: 3, label: '镭雕机' }
+  { value: 2, label: '录像机' },
+  { value: 3, label: '摄像头' },
+  { value: 4, label: '电视' },
+  { value: 5, label: '引导灯' },
+  { value: 6, label: '三色灯' }
 ]
 
 export const vehicleTypeOptions = [

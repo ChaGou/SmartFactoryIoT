@@ -8,8 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="Furion" Version="$(FurionVersion)" />
-    <PackageReference Include="Serilog.AspNetCore" Version="$(SerilogAspNetCoreVersion)" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+    <PackageReference Include="Furion.Extras.Logging.Serilog" Version="$(FurionVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.0" />
   </ItemGroup>
 
   <ItemGroup>

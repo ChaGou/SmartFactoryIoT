@@ -6,10 +6,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Furion 自带 DatabaseAccessor / DependencyInjection / Mapster / Yitter 等 -->
+    <!-- Furion 自带 DatabaseAccessor / DependencyInjection / Mapster / Yitter 等。
+         Newtonsoft.Json 由 Furion 传递带入，不再显式 pin（避免清单外版本）。 -->
     <PackageReference Include="Furion" Version="$(FurionVersion)" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="$(EFCoreVersion)" />
-    <PackageReference Include="Newtonsoft.Json" Version="$(NewtonsoftJsonVersion)" />
     <PackageReference Include="Yitter.IdGenerator" Version="$(YitterIdGeneratorVersion)" />
   </ItemGroup>
 

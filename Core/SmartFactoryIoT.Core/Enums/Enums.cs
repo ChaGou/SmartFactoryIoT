@@ -3,21 +3,33 @@ using System.ComponentModel;
 namespace SmartFactoryIoT.Core.Enums
 {
     /// <summary>
-    /// 设备类型
+    /// 设备类型（对齐旧 AutoDelivery 模型）
     /// </summary>
     public enum DeviceTypeEnum
     {
         /// <summary>读卡器</summary>
         [Description("读卡器")]
-        Sensor = 1,
+        CardReader = 1,
 
-        /// <summary>自动终端</summary>
-        [Description("自动终端")]
-        Terminal = 2,
+        /// <summary>录像机</summary>
+        [Description("录像机")]
+        VideoRecorder = 2,
 
-        /// <summary>镭雕机</summary>
-        [Description("镭雕机")]
-        Laser = 3,
+        /// <summary>摄像头</summary>
+        [Description("摄像头")]
+        Camera = 3,
+
+        /// <summary>电视</summary>
+        [Description("电视")]
+        TV = 4,
+
+        /// <summary>引导灯</summary>
+        [Description("引导灯")]
+        GuidingLight = 5,
+
+        /// <summary>三色灯</summary>
+        [Description("三色灯")]
+        TriColorLight = 6,
     }
 
     /// <summary>
@@ -36,6 +48,20 @@ namespace SmartFactoryIoT.Core.Enums
         /// <summary>故障</summary>
         [Description("故障")]
         Fault = 2,
+    }
+
+    /// <summary>
+    /// 三色灯在线状态（三色灯单独的上下线枚举）
+    /// </summary>
+    public enum TriColorLightOnlineStatusEnum
+    {
+        /// <summary>离线</summary>
+        [Description("离线")]
+        Offline = 0,
+
+        /// <summary>在线</summary>
+        [Description("在线")]
+        Online = 1,
     }
 
     /// <summary>
@@ -81,11 +107,29 @@ namespace SmartFactoryIoT.Core.Enums
     {
         /// <summary>未处理</summary>
         [Description("未处理")]
-        Unprocessed = 0,
+        UnProcess = 0,
 
         /// <summary>已处理</summary>
         [Description("已处理")]
         Processed = 1,
+    }
+
+    /// <summary>
+    /// 事件总线业务类型（用于 ChannelEventSource 的 eventId）
+    /// </summary>
+    public enum EventBusBusinessType
+    {
+        /// <summary>设备离线故障通知（邮件/短信）</summary>
+        DeviceFaultMail,
+
+        /// <summary>设备恢复在线通知</summary>
+        DeviceFaultRecovery,
+
+        /// <summary>发送设备故障邮件</summary>
+        SendDeviceFaultMail,
+
+        /// <summary>读卡器感应数据落库</summary>
+        CardReaderDeliveryData,
     }
 
     /// <summary>

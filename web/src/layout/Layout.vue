@@ -18,6 +18,7 @@
         <el-sub-menu index="device">
           <template #title><el-icon><Cpu /></el-icon><span>设备管理</span></template>
           <el-menu-item index="/device/sensor">读卡器管理</el-menu-item>
+          <el-menu-item index="/device/device">三色灯、电视等</el-menu-item>
           <el-menu-item index="/device/terminal">自动终端绑定</el-menu-item>
           <el-menu-item index="/device/vehicle">包材载具管理</el-menu-item>
           <el-menu-item index="/device/rfidapply">RFID标签打印</el-menu-item>

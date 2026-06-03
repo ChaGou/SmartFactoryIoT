@@ -1,5 +1,4 @@
 using Furion;
-using Serilog;
 
 namespace SmartFactoryIoT.Job.Entry
 {
@@ -20,11 +19,7 @@ namespace SmartFactoryIoT.Job.Entry
                 {
                     webBuilder.Inject().UseStartup<JobHostStartup>();
                 })
-                .UseSerilog((ctx, cfg) => cfg
-                    .WriteTo.Console()
-                    .WriteTo.File("logs/job/job-.log",
-                        rollingInterval: Serilog.RollingInterval.Day,
-                        retainedFileCountLimit: 90));
+                .UseSerilogDefault();
     }
 
     /// <summary>

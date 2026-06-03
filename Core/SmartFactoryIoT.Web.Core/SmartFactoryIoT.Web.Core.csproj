@@ -9,8 +9,9 @@
   <ItemGroup>
     <PackageReference Include="Furion" Version="$(FurionVersion)" />
     <PackageReference Include="Furion.Extras.Authentication.JwtBearer" Version="$(FurionVersion)" />
-    <PackageReference Include="Serilog.AspNetCore" Version="$(SerilogAspNetCoreVersion)" />
-    <PackageReference Include="CSRedisCore" Version="$(CSRedisCoreVersion)" />
+    <PackageReference Include="Furion.Extras.Logging.Serilog" Version="$(FurionVersion)" />
+    <PackageReference Include="Serilog.Expressions" Version="$(SerilogExpressionsVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="$(StackExchangeRedisVersion)" />
   </ItemGroup>
 
   <ItemGroup>

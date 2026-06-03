@@ -8,7 +8,7 @@
   <ItemGroup>
     <PackageReference Include="Furion" Version="$(FurionVersion)" />
     <PackageReference Include="Furion.Extras.Authentication.JwtBearer" Version="$(FurionVersion)" />
-    <PackageReference Include="Mapster" Version="$(MapsterVersion)" />
+    <PackageReference Include="Furion.Extras.ObjectMapper.Mapster" Version="$(FurionVersion)" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="$(EFCoreVersion)" />
   </ItemGroup>
 

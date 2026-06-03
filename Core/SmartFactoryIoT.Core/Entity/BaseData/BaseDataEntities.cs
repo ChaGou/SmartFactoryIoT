@@ -1,5 +1,6 @@
 using Furion.Extras.SmartFactoryIoT;
 using Microsoft.EntityFrameworkCore;
+using SmartFactoryIoT.Core.Enums;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -158,5 +159,38 @@ namespace SmartFactoryIoT.Core.Entity.BaseData
         /// <summary>是否启用</summary>
         [Comment("是否启用")]
         public bool IsEnable { get; set; } = true;
+    }
+
+    /// <summary>
+    /// 设备故障消息通知-设备映射（一个设备对应一条通知配置）
+    /// </summary>
+    [Table("ad_bd_message_notice_device")]
+    [Comment("消息通知设备映射")]
+    public class BdMessageNoticeDeviceEntity : DEntityBase
+    {
+        /// <summary>设备主键 Id</summary>
+        [Comment("设备主键Id")]
+        public long DeviceId { get; set; }
+
+        /// <summary>设备类型</summary>
+        [Comment("设备类型")]
+        public DeviceTypeEnum DeviceType { get; set; }
+    }
+
+    /// <summary>
+    /// 设备故障通知人（隶属某条 MessageNoticeDevice，记录被通知账号）
+    /// </summary>
+    [Table("ad_bd_message_notice")]
+    [Comment("消息通知人")]
+    public class MessageNoticeEntity : DEntityBase
+    {
+        /// <summary>所属消息通知设备映射 Id</summary>
+        [Comment("所属消息通知设备映射Id")]
+        public long MessageNoticeDeviceId { get; set; }
+
+        /// <summary>被通知账号（对应 BdUserEntity.UserName）</summary>
+        [MaxLength(50)]
+        [Comment("被通知账号")]
+        public string Account { get; set; }
     }
 }

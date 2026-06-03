@@ -36,6 +36,7 @@ export const sensorApi = {
   changeStatus: (ids, status) =>
     request.post(`/Device/Sensor/changeStatus?status=${status}`, ids)
 }
+export const deviceApi = createCrudApi('/Device/Device/')
 export const terminalApi = createCrudApi('/Device/Terminal/')
 export const vehicleApi = createCrudApi('/Device/Vehicle/')
 

@@ -20,6 +20,7 @@ const routes = [
 
       // 设备管理
       { path: 'device/sensor', component: () => import('@/views/device/Sensor.vue'), meta: { title: '读卡器管理' } },
+      { path: 'device/device', component: () => import('@/views/device/Device.vue'), meta: { title: '三色灯、电视等' } },
       { path: 'device/terminal', component: () => import('@/views/device/Terminal.vue'), meta: { title: '自动终端绑定' } },
       { path: 'device/vehicle', component: () => import('@/views/device/Vehicle.vue'), meta: { title: '包材载具管理' } },
       { path: 'device/rfidapply', component: () => import('@/views/device/RFIDApply.vue'), meta: { title: 'RFID标签打印' } },

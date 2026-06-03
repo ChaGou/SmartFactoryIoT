@@ -1,4 +1,3 @@
-using CSRedis;
 using Mapster;
 using SmartFactoryIoT.EntityFramework.Core;
 using SmartFactoryIoT.Web.Core.Filters;
@@ -28,19 +27,23 @@ namespace SmartFactoryIoT.Web.Core
             // 多库（主/从）
             services.AddSmartFactoryDatabase();
 
+            // 事件总线（设备故障/恢复等异步通知，订阅者见 Application/EventHandler）
+            services.AddEventBus();
+
             // 跨域
             services.AddCorsAccessor();
 
             // JWT 鉴权（全局鉴权，[AllowAnonymous] 放行）
             services.AddJwt<JwtHandler>(enableGlobalAuthorize: true);
 
-            // Redis（CSRedisCore，[配置] 连接串见 appsettings）
+            // Redis（StackExchange 分布式缓存，[配置] 连接串见 appsettings）
             var redisConn = App.Configuration["Redis:ConnectionString"];
             if (!string.IsNullOrWhiteSpace(redisConn))
             {
-                var csredis = new CSRedisClient(redisConn);
-                RedisHelper.Initialization(csredis);
-                services.AddSingleton(csredis);
+                services.AddStackExchangeRedisCache(options =>
+                {
+                    options.Configuration = redisConn;
+                });
             }
 
             services.AddControllers(options =>
